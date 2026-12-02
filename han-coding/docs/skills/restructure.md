@@ -186,4 +186,6 @@ URL: https://matthiasnoback.nl/2021/02/refactoring-the-mikado-method/
   findings without changes.
 - [`/plan-a-change`](../../../han-planning/docs/skills/plan-a-change.md). The planning skill this skill runs to split
   the work into units. Use it directly to plan without executing.
+- [`/automated-test-planning`](./automated-test-planning.md). Its `characterization` type plans the tests that pin
+  current behavior, so an area thin on tests can reach the green suite this skill requires before it starts.
 - [YAGNI](../../../docs/yagni.md). The evidence gate the planning and refactoring skills apply to each unit.

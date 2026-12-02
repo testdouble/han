@@ -185,12 +185,16 @@ PR), so pick by the audience rather than by the stage.
 ```mermaid
 flowchart TD
     auto["/automated-test-planning"] --> tdd["/tdd"]
+    auto -.characterization.-> refactor["/refactor or /restructure"]
     manual["/manual-test-planning"]
 ```
 
 - **[`/automated-test-planning`](../han-coding/docs/skills/automated-test-planning.md) →
   [`/tdd`](../han-coding/docs/skills/tdd.md).** Find the coverage gaps and edge cases first, then implement the tests
   test-first. The plan names what to write; `/tdd` writes it.
+- **`/automated-test-planning characterization` → [`/refactor`](../han-coding/docs/skills/refactor.md) or
+  [`/restructure`](../han-coding/docs/skills/restructure.md).** Pin what thinly tested code does today, then change its
+  structure. Both skills need a green suite over the code they change, and this plan names the tests that make one.
 - **[`/manual-test-planning`](../han-coding/docs/skills/manual-test-planning.md).** The sibling for steps a person runs by
   hand, as an acceptance walkthrough or a QA pass. It ends at the document, because nothing downstream automates it.
 
