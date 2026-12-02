@@ -80,3 +80,6 @@ visible.
 - Later change: `/code-review` no longer has size bands and no longer reads `default-swarm-size`. It moved to named
   review types, which choose a review's focus instead of its depth. The decision above still holds for the remaining
   sizing-aware skills.
+- Later change: `/automated-test-planning` no longer has size bands and no longer reads `default-swarm-size`. It moved
+  to named test planning types the same way. Whether it gives a focused answer or a full plan now comes from how the
+  request is worded, not from a band.

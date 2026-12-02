@@ -25,7 +25,7 @@ it, dispatching specialist agents to cover each dimension in parallel. Reach for
   conversation, from the entry point along the flow, stopping after every step so they set the pace.
 - [`/architectural-analysis`](docs/skills/architectural-analysis.md) — Assess a module's coupling, data flow,
   concurrency, risk, and SOLID alignment through a spine of structural, behavioral, risk, and architecture agents.
-- [`/automated-test-planning`](docs/skills/automated-test-planning.md) — Produce a prioritized test plan for a branch or directory.
+- [`/automated-test-planning`](docs/skills/automated-test-planning.md) — Produce a prioritized test plan for a branch or directory, run as one test planning type.
 - [`/manual-test-planning`](docs/skills/manual-test-planning.md) — Produce a plain-language manual test plan from
   supplied context: named tests with by-hand steps and expected outcomes for a person to run.
 - [`/investigate`](docs/skills/investigate.md) — Run an evidence-based investigation of a question about this codebase as

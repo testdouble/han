@@ -22,7 +22,7 @@ skill-and-agent split is fuzzy, read [Concepts](../concepts.md) first.
 - [`/architectural-decision-record`](../../han-documentation/docs/skills/architectural-decision-record.md) — Create, extract, or
   convert architectural decision records.
 - [`/automated-test-planning`](../../han-coding/docs/skills/automated-test-planning.md) — Produce a prioritized test
-  plan for a branch or directory.
+  plan for a branch or directory, run as one test planning type.
 - [`/code-overview`](../../han-coding/docs/skills/code-overview.md) — Produce a human-readable, progressive-disclosure
   overview of unfamiliar code or a PR's changes, leading with why the code exists; raises no findings.
 - [`/code-overview-to-confluence`](../../han-atlassian/docs/skills/code-overview-to-confluence.md) — Run `/code-overview`

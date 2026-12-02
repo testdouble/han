@@ -89,9 +89,9 @@ Start with the scope that matches:
   `adversarial-security-analyst`, `data-engineer`, `devops-engineer`, `codebase-explorer`, or `system-architect` when
   the focus area's signals call for them. The roster scales with the [size](./sizing.md), defaulting to small. For
   cross-service topology when `system-architect` is not auto-included, dispatch it separately.
-- **Tests you want to _plan_, not review** → **[`/automated-test-planning`](../han-coding/docs/skills/automated-test-planning.md).** Dispatches
-  `test-engineer` and `edge-case-explorer`, plus `concurrency-analyst` or `adversarial-security-analyst` when the files
-  call for it. Produces a prioritized test plan.
+- **Tests you want to _plan_, not review** → **[`/automated-test-planning`](../han-coding/docs/skills/automated-test-planning.md).** Runs as
+  one test planning type (`standard`, `edge-case`, `concurrency`, `security`, or `characterization`), named or detected
+  from your request, and dispatches that type's specialists. Produces a prioritized test plan.
 - **A test plan a person runs by hand** →
   **[`/manual-test-planning`](../han-coding/docs/skills/manual-test-planning.md).** Produces a plain-language plan of
   named tests with by-hand steps and expected outcomes, adversarially validated against the supplied context by
@@ -194,12 +194,12 @@ next. A few that work:
 
 ## A note on sizing
 
-The sizing-aware skills (`/architectural-analysis`, `/automated-test-planning`, `/code-overview`, `/code-walkthrough`, `/ddd-analysis`, `/design-an-api`, `/gap-analysis`, `/iterative-plan-review`, `/plan-a-change`,
+The sizing-aware skills (`/architectural-analysis`, `/code-overview`, `/code-walkthrough`, `/ddd-analysis`, `/design-an-api`, `/gap-analysis`, `/iterative-plan-review`, `/plan-a-change`,
 `/plan-a-feature`, `/plan-implementation`, `/research`) classify the work as **small**, **medium**, or **large** before
 dispatching agents. They default to small, and scale the team and iteration depth to the chosen band. Pass the size as
 the first positional argument to override (`/research medium`, `/plan-a-feature large "describe the feature"`). See
-[Sizing](./sizing.md) for the full model. `/code-review` is not sizing-aware: it picks its focus from a named review
-type instead.
+[Sizing](./sizing.md) for the full model. `/code-review` and `/automated-test-planning` are not sizing-aware: each
+picks its focus from a named type instead.
 
 ## A note on YAGNI
 
