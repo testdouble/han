@@ -74,10 +74,14 @@ file it sits in.
   Match names case-insensitively against the agents available in the session.
 - `## Code Review Types` and `## Code Review Type Agents` (section headings): list settings owned by the code-review
   skill, which defines their line format and how it uses them. Every other skill ignores both silently.
+- `## Test Planning Types` and `## Test Planning Type Agents` (section headings): list settings owned by the
+  automated-test-planning skill, which defines their line format and how it uses them. Every other skill ignores both
+  silently.
 
 ## How a configured path resolves
 
-`output-directory`, `writing-voice`, and each path listed under `## Code Review Types` name a path, and all resolve the same way.
+`output-directory`, `writing-voice`, and each path listed under `## Code Review Types` or `## Test Planning Types` name a
+path, and all resolve the same way.
 
 - **A relative path resolves against the folder holding the file that declared it.** A relative path in the project
   file resolves against the working directory. A relative path in the personal file resolves against the
@@ -111,10 +115,10 @@ the skill's default.
 The extra-agents list adds rather than replaces: agents the user names explicitly are always considered, and both
 files' entries join them as candidates.
 
-A keyed list setting, where each line names a key such as a review type, resolves per key. When both files name the
+A keyed list setting, where each line names a key such as a review type or a test planning type, resolves per key. When both files name the
 same key, the project file's line is used; when that line is unusable, the personal file's line for the same key is
-used. Lines with different keys are all kept. `## Code Review Type Agents` lines add together across both files, as
-`## Extra Agents` entries do.
+used. Lines with different keys are all kept. `## Code Review Type Agents` and `## Test Planning Type Agents` lines add
+together across both files, as `## Extra Agents` entries do.
 
 ## Extra agents joining the pool
 

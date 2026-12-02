@@ -242,6 +242,8 @@ URL: https://arxiv.org/abs/2411.04444
 - [`/plan-a-change`](../../../han-planning/docs/skills/plan-a-change.md). The upstream planning skill for a multi-module
   restructure. Its sequenced change units land here one at a time, and every unit it marks behavior-preserving is one
   this skill can carry out.
+- [`/automated-test-planning`](./automated-test-planning.md). Its `characterization` type plans the tests that pin
+  current behavior, for when the target has no coverage and you choose to write characterization tests first.
 - [`/investigate`](./investigate.md). For when the "refactoring" you want is really a bug to diagnose and
   fix.
 - [`/design-an-api`](./design-an-api.md). For when the restructuring you want is really a new contract to design. It

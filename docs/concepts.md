@@ -134,7 +134,6 @@ escalate.
   surface) and announce the chosen size with a one-line justification. Pass `small`, `medium`, or `large` as the first
   positional argument to override (`/research medium`, `/plan-a-feature large "describe the feature"`).
 - **Sizing-aware skills.** [`/architectural-analysis`](../han-coding/docs/skills/architectural-analysis.md),
-  [`/automated-test-planning`](../han-coding/docs/skills/automated-test-planning.md),
   [`/code-overview`](../han-coding/docs/skills/code-overview.md),
   [`/code-walkthrough`](../han-coding/docs/skills/code-walkthrough.md),
   [`/ddd-analysis`](../han-ddd/docs/skills/ddd-analysis.md),
