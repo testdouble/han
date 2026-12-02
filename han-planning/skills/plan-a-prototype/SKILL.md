@@ -147,8 +147,9 @@ sentence and ask whether the user wants anything researched before planning. Rec
 user declined, in the decision log as one decision.
 
 **Run each confirmed thread.** When `han-research:research` is among the available skills, invoke it through the Skill
-tool once per thread, one thread at a time. Pass the thread's question verbatim along with the prototype request, plus
-these overrides:
+tool once per thread, one thread at a time. Pass the thread's question verbatim as the question to research, and the
+prototype request as background context only. Never frame it as a request for a plan, BECAUSE `research` treats a
+request that also asks for another skill's output as hybrid and redirects it. Add these overrides:
 
 - Write the report to `{folder}/artifacts/research/{thread-slug}.md`.
 - Use the size the user named, or `small` when they named none.
