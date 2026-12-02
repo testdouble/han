@@ -3,7 +3,8 @@ name: "plan-implementation"
 description: >
   Builds a feature implementation plan from an existing feature specification (or equivalent context) through a
   facilitated team conversation. Use when the user wants to plan how to implement, build, deliver, or ship a
-  feature that has already been specified. Does not specify what the feature should do — use plan-a-feature first. Does
+  feature that has already been specified. Does not plan a throwaway prototype or spike — use plan-a-prototype. Does
+  not specify what the feature should do — use plan-a-feature first. Does
   not design the contract for an interface — use design-an-api. Does not refine or stress-test an already-written plan —
   use iterative-plan-review. Does not propose a different approach when the rounds stop converging — at its round cap it
   hands that question to reassess-approach. Runs its resolution rounds to completion and holds its questions until after
