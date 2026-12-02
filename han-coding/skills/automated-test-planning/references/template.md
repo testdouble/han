@@ -1,5 +1,7 @@
 # Test Plan: {branch name or user-provided scope description}
 
+**Test planning type:** {token}: {Purpose}
+
 ## Summary
 
 <!-- Lead with plain language. Write 2-4 short sentences for a reader who has not seen the -->
@@ -46,6 +48,9 @@ Covered by: TP-001, TP-004.
 - **TP-002** — {...}
 - ...
 
+<!-- type section: render the type file's ## Report section layout here, filled by the rules that follow it in -->
+<!-- the type file. When the type's ## Report section is none, render nothing here and drop this comment. -->
+
 ---
 
 ## Technical Reference
@@ -56,6 +61,9 @@ Covered by: TP-001, TP-004.
 
 ### Test Plan
 
+<!-- Deferred Tests and Dropped Edge Cases are left out entirely when the type's roster did not run the agent -->
+<!-- that feeds them (test-engineer and edge-case-explorer). -->
+
 <!-- Every item tests observable behavior at a public seam: caller inputs, observed outputs -->
 <!-- and side effects, and interactions with collaborating objects and services. No item -->
 <!-- asserts on private methods, internal state, or implementation structure. Test approach -->
@@ -65,9 +73,9 @@ Covered by: TP-001, TP-004.
 
 {If no CRIT items: "No critical-priority test cases identified."}
 
-**TP-{NNN}** (from {T#/EC#}) **[{Coverage Gap / Edge Case}]**
+**TP-{NNN}** (from {T#/EC#/C#/SEC-###}) **[{Coverage Gap / Edge Case}]**
 
-- **Type:** {Coverage gap | Edge case}
+- **Type:** {Coverage gap | Edge case | Concurrency | Security | Characterization}
 - **Test level:** {Unit | Integration | End-to-end}
 - **Code path:** `{file_path:line_number}` — {brief description}
 - **Test approach:** {What to set up, what to call, what to assert}
@@ -77,9 +85,9 @@ Covered by: TP-001, TP-004.
 
 {If no HIGH items: "No high-priority test cases identified."}
 
-**TP-{NNN}** (from {T#/EC#}) **[{Coverage Gap / Edge Case}]**
+**TP-{NNN}** (from {T#/EC#/C#/SEC-###}) **[{Coverage Gap / Edge Case}]**
 
-- **Type:** {Coverage gap | Edge case}
+- **Type:** {Coverage gap | Edge case | Concurrency | Security | Characterization}
 - **Test level:** {Unit | Integration | End-to-end}
 - **Code path:** `{file_path:line_number}` — {brief description}
 - **Test approach:** {What to set up, what to call, what to assert}
@@ -89,9 +97,9 @@ Covered by: TP-001, TP-004.
 
 {If no MED items: "No medium-priority test cases identified."}
 
-**TP-{NNN}** (from {T#/EC#}) **[{Coverage Gap / Edge Case}]**
+**TP-{NNN}** (from {T#/EC#/C#/SEC-###}) **[{Coverage Gap / Edge Case}]**
 
-- **Type:** {Coverage gap | Edge case}
+- **Type:** {Coverage gap | Edge case | Concurrency | Security | Characterization}
 - **Test level:** {Unit | Integration | End-to-end}
 - **Code path:** `{file_path:line_number}` — {brief description}
 - **Test approach:** {What to set up, what to call, what to assert}
@@ -101,9 +109,9 @@ Covered by: TP-001, TP-004.
 
 {If no LOW items: "No low-priority test cases identified."}
 
-**TP-{NNN}** (from {T#/EC#}) **[{Coverage Gap / Edge Case}]**
+**TP-{NNN}** (from {T#/EC#/C#/SEC-###}) **[{Coverage Gap / Edge Case}]**
 
-- **Type:** {Coverage gap | Edge case}
+- **Type:** {Coverage gap | Edge case | Concurrency | Security | Characterization}
 - **Test level:** {Unit | Integration | End-to-end}
 - **Code path:** `{file_path:line_number}` — {brief description}
 - **Test approach:** {What to set up, what to call, what to assert}
@@ -155,13 +163,14 @@ Items the edge-case-explorer intentionally excluded:
 
 ### Scope
 
-| Attribute      | Value                                            |
-| -------------- | ------------------------------------------------ |
-| Scope type     | Branch changes / Specific files / User-described |
-| Files analyzed | {count}                                          |
-| Branch         | {branch name}                                    |
-| Language       | {language}                                       |
-| Test framework | {framework}                                      |
+| Attribute          | Value                                            |
+| ------------------ | ------------------------------------------------ |
+| Test planning type | {token}                                          |
+| Scope type         | Branch changes / Specific files / User-described |
+| Files analyzed     | {count}                                          |
+| Branch             | {branch name}                                    |
+| Language           | {language}                                       |
+| Test framework     | {framework}                                      |
 
 #### Files
 
