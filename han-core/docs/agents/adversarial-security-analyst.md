@@ -17,7 +17,8 @@ _when_ and _how_ to dispatch the agent. For what the agent does internally, read
   `/plan-a-feature` (spec-stage team), `/plan-implementation` (implementation team), and `/iterative-plan-review` (team
   mode). `/design-an-api` adds it to the discovery wave on a trust-boundary signal, at medium and above, and
   `/plan-a-change` seats it on the review team when a security-sensitive area's change moves a trust boundary. Also dispatched by
-  `/automated-test-planning` for negative security tests.
+  `/automated-test-planning` for negative security tests: always on its `security` type, and by file signal on its
+  `standard` and `edge-case` types.
 - **What you get back.** A `security-analysis.md` file with `SEC-###` findings, each tagged with OWASP category,
   file:line location, exact code snippet, and a step-by-step exploit description. Plus an in-channel summary with
   severity counts.
@@ -167,8 +168,9 @@ URL: https://cwe.mitre.org/
 - [Agents Index](../../../docs/agents/README.md). All agents, grouped by role.
 - [`/code-review`](../../../han-coding/docs/skills/code-review.md). The skill that always dispatches this agent for security
   coverage.
-- [`/automated-test-planning`](../../../han-coding/docs/skills/automated-test-planning.md). Dispatches this agent for negative security test
-  planning when the files touch auth, input handling, isolation, crypto, uploads, or SQL/ORM.
+- [`/automated-test-planning`](../../../han-coding/docs/skills/automated-test-planning.md). Always dispatches this agent on its
+  `security` type, and on `standard` and `edge-case` when the files touch auth, input handling, isolation, crypto,
+  uploads, or SQL/ORM.
 - [`/architectural-analysis`](../../../han-coding/docs/skills/architectural-analysis.md). Adds this agent to its security-signal
   roster on a medium or large run.
 - [`/gap-analysis`](../../../han-research/docs/skills/gap-analysis.md). Dispatches this agent as a swarm specialist when the gaps

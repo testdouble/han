@@ -9,11 +9,13 @@ to use the skill. For what the skill does internally, read the skill definition 
 
 ## TL;DR
 
-- **What it does.** Produces a standalone test plan by analyzing code for coverage gaps and edge cases, dispatching
-  `test-engineer` and `edge-case-explorer` in parallel (plus `concurrency-analyst` or `adversarial-security-analyst`
-  when the files touch those concerns) and merging all findings.
+- **What it does.** Produces a standalone test plan, run as one test planning type: `standard` (behavioral coverage
+  gaps plus the riskiest edge cases), `edge-case` (an exhaustive boundary and failure-mode catalog), `concurrency`
+  (tests that force races and async failures), `security` (negative tests proving attacks are refused), or
+  `characterization` (tests that pin current behavior before a refactor). Each type dispatches its own specialists in
+  parallel and merges their findings under its own rules.
 - **When to use it.** You want a prioritized test plan for a branch, a directory, or specific files, without running a
-  full code review.
+  full code review. Name a type first, or let the skill detect it from how you word the request.
 - **What you get back.** A test plan that leads with plain language (a Summary, a What Needs Testing and Why section,
   and a What Each Test Covers walkthrough), backed by a Technical Reference holding up to 40 items tagged CRIT /
   HIGH / MED / LOW, each with `file:line` references, test approach, code paths, and risk assessment.
@@ -26,19 +28,18 @@ to use the skill. For what the skill does internally, read the skill definition 
   implementation structure: if two implementations would produce the same observable behavior, the test must pass for
   both. It covers the critical behaviors a caller depends on and stops, rather than specifying a test for every branch,
   helper, or intermediate value.
-- **Two always-on agents plus two conditional.** `test-engineer` analyzes coverage gaps (observable behaviors, inputs,
-  outputs, collaborator interactions). `edge-case-explorer` discovers boundary values, type coercion traps,
-  state-dependent failures, and error propagation gaps. `concurrency-analyst` joins when the files touch
-  threads/async/shared state, to surface race and lock-ordering tests. `adversarial-security-analyst` joins when the
-  files touch auth, input handling, isolation, crypto, uploads, or SQL/ORM, to surface negative security tests. Security
-  items land as CRIT and are exempt from the 40-item cap.
+- **One type per run.** Each type is a data file that names its agents, the instructions appended to every agent
+  prompt, the rules that change how findings merge, and any extra section the plan carries. The
+  [Test planning types](#test-planning-types) section below lists what each one dispatches. Security items land as CRIT
+  and are exempt from the 40-item cap on every type.
 - **Four-tier priority scheme.** CRIT (security, data integrity, auth), HIGH (business logic, error handling), MED, LOW.
-  Classification comes from both agents' rankings mapped into a unified scheme.
+  Classification comes from the dispatched agents' rankings mapped into a unified scheme, or from the type's own
+  mapping where it sets one (`concurrency` and `characterization` do).
 - **Unified IDs with cross-reference.** `TP-001`, `TP-002`, … with the original agent ID recorded (for example, _"TP-001
   (from T3)"_).
 - **Git context modes.** Mode A (full git context, branch vs default), Mode B (uncommitted/staged changes), Mode C (no
-  git, glob-discovered files). These describe how much git context the run has; the focused / full distinction below is
-  a separate axis set by the size band.
+  git, glob-discovered files). These describe how much git context the run has; the type and the focused / full form
+  below are separate choices.
 - **Plain-language spine, technical reference below.** The plan leads with a Summary, a What Needs Testing and Why
   themes section, and a What Each Test Covers walkthrough, all in plain language. The per-item detail (test level, code
   paths, approach, priority justification), deferred and dropped items, coverage counts, and scope sit below under a
@@ -82,16 +83,18 @@ to use the skill. For what the skill does internally, read the skill definition 
 
 ## How to invoke it
 
-Run `/automated-test-planning` in Claude Code. Optionally pass a size, a scope, or a focus description.
+Run `/automated-test-planning` in Claude Code. Optionally pass a type, a scope, or a focus description.
 
 Give it:
 
-1. **A size, optional.** `small`, `medium`, `large`, or `dynamic` as the first argument. Without one, the skill
-   classifies the request itself and tells you which band it chose.
+1. **A type, optional.** `standard`, `edge-case`, `concurrency`, `security`, `characterization`, or a type your team
+   declared in `.han/config.md`, as the first argument. A trailing colon is fine (`security:`). Without one, the skill
+   reads your request, picks the type whose signals it meets, and tells you which it chose and why. A request that
+   meets none gets `standard`.
 2. **Scope.** File paths, directories, or a description of what should be tested. Without arguments, the skill uses the
    current branch's changed files (Mode A/B) or Glob-discovers source files (Mode C).
 3. **A focus description, optional.** _"Plan tests for the payment processing refactor I just finished."_ The
-   description reaches both agents and sharpens their analysis.
+   description reaches every dispatched agent and sharpens its analysis.
 
 Example prompts:
 
@@ -101,29 +104,57 @@ Example prompts:
 - `/automated-test-planning src/billing/invoice.ts src/billing/tax.ts`. Focus on two specific files.
 - `/automated-test-planning`. _"Is it worth adding a spec context for the disabled case here?"_ A narrow question runs
   in focused mode and comes back as a short answer.
-- `/automated-test-planning large`. Force the full roster on a change the signals would have classified smaller.
+- `/automated-test-planning edge-case src/billing/`. An exhaustive boundary and failure-mode catalog for the billing
+  code.
+- `/automated-test-planning security src/auth/`. Negative security tests for the auth code, with any attack that works
+  today listed up front.
+- `/automated-test-planning`. _"What races can hit the retry queue?"_ Detected as `concurrency`.
+- `/automated-test-planning`. _"Pin what lib/invoice.rb does before I split it."_ Detected as `characterization`.
 
-## Sizing
+## Test planning types
 
-The skill classifies every run as **small**, **medium**, or **large**, and the band decides both the agent roster and
-the shape of what comes back.
+Every run is one type. Name it as the first argument, or let the skill detect it from your request's own words; the
+file list never picks the type, so a branch that touches auth does not turn a coverage request into a security plan.
+When a request reads as more than one type, the order below breaks the tie, and a request that reads as none gets
+`standard`.
 
-| Band                  | Signals                                                                       | What runs                                                         |
-| --------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| **Small** _(default)_ | A question naming specific tests, or one a single agent can settle; 1-3 files | Focused mode: `test-engineer` alone, no reviewers, a prose answer |
-| **Medium**            | 4-10 files, or one cross-cutting concern                                      | Full mode: the full roster and the full template                  |
-| **Large**             | More than 10 files, multiple subsystems, or security or data implications     | Full mode: the full roster and the full template                  |
+| Type               | Use it when                                                  | Always runs                              | Joins when the files call for it                      | What the plan adds                                                                                                       |
+| ------------------ | ------------------------------------------------------------ | ---------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `characterization` | You are about to refactor or restructure code thin on tests  | `test-engineer`                          | `edge-case-explorer`                                  | Expected values recorded by running the code; a Suspected Defects Pinned list of behavior that looks wrong but stays     |
+| `security`         | You want proof that attacks through the entry points fail    | `adversarial-security-analyst`           | `edge-case-explorer`                                  | A `Fails today` mark on every test; an Open Vulnerabilities list of attacks that work now, whose fixes are separate work |
+| `concurrency`      | Races, locks, async errors, or overlapping retries worry you | `concurrency-analyst`, `test-engineer`   | none                                                  | Every test forces its interleaving (latch, barrier, controlled clock); an Interleavings Covered table                    |
+| `edge-case`        | You want every boundary and failure mode checked             | `edge-case-explorer`, in exhaustive mode | `concurrency-analyst`, `adversarial-security-analyst` | An Edge Cases by Dimension table showing all six dimensions, including the empty ones                                    |
+| `standard`         | You want the tests a change needs, with no narrower concern  | `test-engineer`, `edge-case-explorer`    | `concurrency-analyst`, `adversarial-security-analyst` | Nothing beyond the shared plan                                                                                           |
 
-Classification reads your request first and the resolved file list second, so a narrow question asked on a busy branch
-still lands in focused mode. Pass `small`, `medium`, `large`, or `dynamic` as the first argument to override, or set a
-standing default with `default-swarm-size` in [`.han/config.md`](../../../docs/configuration.md). The prerequisite,
-behavioral, and YAGNI sweeps run in both modes, so a focused answer is shorter without being less filtered.
+The rules that make each type different live in its type file under
+[`references/types/`](../../skills/automated-test-planning/references/types/). The behavioral, prerequisite, and YAGNI
+sweeps run on every type.
 
-See [Sizing](../../../docs/sizing.md) for how bands work across the suite.
+### Focused answer or full plan
+
+Every type answers in one of two forms, chosen from how you word the request, never from how many files are in scope.
+A request that names specific tests and asks whether they are worth writing, or asks one question a single agent can
+settle, gets a **focused answer**: the type's lead agent alone (the first one in its Always column), no reviewers, and
+a short prose reply. Anything else gets the **full plan**. The skill announces the type and the form before it
+dispatches anything, and you can override either. A focused answer runs the same sweeps, so it is shorter without being
+less filtered.
+
+### Types and agents from `.han/config.md`
+
+A team can declare its own types under `## Test Planning Types` and attach agents to any type under
+`## Test Planning Type Agents`, in the personal or the project [`.han/config.md`](../../../docs/configuration.md). A
+declared type runs only when you name it. The [configuration guide](../../../docs/configuration.md) covers both
+sections, with the type-file shape.
+
+### Size options were removed
+
+Earlier versions took `small`, `medium`, `large`, or `dynamic` and read `default-swarm-size`. They no longer do. A size
+word passed first is dropped with a one-line note, and `default-swarm-size` is not read by this skill.
 
 ## What you get back
 
-A structured test plan in-channel, leading with plain language and deferring the implementation detail:
+A structured test plan in-channel, headed by the type it ran, leading with plain language and deferring the
+implementation detail:
 
 - **Summary.** A plain-language paragraph for a reader who has not seen the code, covering what was analyzed, the
   overall state of coverage, the biggest risk, and where to start, plus orienting bullets.
@@ -131,12 +162,16 @@ A structured test plan in-channel, leading with plain language and deferring the
   break, who is affected) and ending with the test IDs it covers.
 - **What Each Test Covers.** Every meaningful test as a plain-language line led by its TP-ID, stating what behavior it
   protects and what would break untested.
+- **The type's section**, when the type carries one: Suspected Defects Pinned, Open Vulnerabilities, Interleavings
+  Covered, or Edge Cases by Dimension.
 - **Technical Reference.** The implementation outline below the plain-language spine:
   - **Test Plan.** Up to 40 items, grouped by priority tier (CRIT, HIGH, MED, LOW). Each item has a unified ID (TP-NNN),
     the original agent cross-reference, a clear description of what to test, test approach, code paths, file:line
     references, and risk assessment.
-  - **Deferred Tests.** Items `test-engineer` excluded because brittleness risk outweighed value, with reasons.
-  - **Dropped Edge Cases.** Items `edge-case-explorer` intentionally excluded, with reasons.
+  - **Deferred Tests.** Items `test-engineer` excluded because brittleness risk outweighed value, with reasons. Left
+    out when the type did not run `test-engineer`.
+  - **Dropped Edge Cases.** Items `edge-case-explorer` intentionally excluded, with reasons. Left out when the type did
+    not run `edge-case-explorer`.
   - **Blocked by a Production Change.** Items that cannot be tested until shipped code changes first, each with the
     change it needs, the file that would carry it, and who else consumes that file. Separate work to ticket, not tests
     to write. The Summary bullets carry the count so it does not sit unread beneath the priority tiers.
@@ -152,40 +187,47 @@ items land.
   specific files or subdirectories pays off.
 - **Run `/project-discovery` first.** The skill uses the discovery reference for test command, language, and test
   framework. Without it, framework detection falls back to inference.
-- **Ask for exhaustive exploration if the risk is high.** Mention _"exhaustive edge-case exploration"_ in your prompt
-  and the `edge-case-explorer` agent shifts from focused to exhaustive mode. More items, deeper coverage, higher cost.
-- **Pair with `/code-review`** when you want coverage gaps _and_ correctness findings. `/code-review` dispatches the
-  same two agents plus `adversarial-security-analyst`, classified into the review output.
+- **Use `edge-case` when the risk is in the inputs.** It runs `edge-case-explorer` in exhaustive mode across all six
+  dimensions. More items, deeper coverage, higher cost; `standard` keeps the explorer to crashes, data corruption, and
+  systemic failures.
+- **Run `characterization` before `/refactor` or `/restructure`.** Both need a green suite over the code they change,
+  and this type plans the tests that make one.
+- **Pair with `/code-review`** when you want coverage gaps _and_ correctness findings. Its `testing` review type
+  dispatches `test-engineer` and `edge-case-explorer` and classifies their findings into the review output.
 - **Re-run after fixes.** Once high-priority items are addressed, re-run for the next batch.
 
 ## Cost and latency
 
-Cost tracks the size band. In focused mode the skill dispatches `test-engineer` alone and runs no reviewers, so a
+Cost tracks the type and the form. A focused answer dispatches the type's lead agent alone and runs no reviewers, so a
 narrow question costs one agent plus the readability pass.
 
-In full mode it dispatches two always-on agents (`test-engineer`, `edge-case-explorer`) plus up to two conditional
-agents (`concurrency-analyst`, `adversarial-security-analyst`) in parallel, all on their default models. After the plan
-is generated, two reviewers (`information-architect`, `junior-developer`) run in parallel against it. Once the plan is
-final, the skill runs one `han-communication:readability-editor` rewrite of its prose, so expect one additional
-readability pass. Typical runs are a few minutes. The 40-item cap keeps non-security output bounded; security items are
-uncapped, and dropped items are surfaced explicitly so nothing is quietly omitted.
+A full plan dispatches the type's always-on agents (one or two) plus any conditional agents whose signals the file list
+carries, in parallel, all on their default models. `edge-case` costs more per agent than `standard` because its
+explorer checks every dimension. After the plan is generated, two reviewers (`information-architect`,
+`junior-developer`) run in parallel against it. Once the plan is final, the skill runs one
+`han-communication:readability-editor` rewrite of its prose. Typical runs are a few minutes. The 40-item cap keeps
+non-security output bounded; security items are uncapped, and dropped items are surfaced explicitly so nothing is
+quietly omitted.
 
 ## In more detail
 
 The skill walks a five-step process:
 
-1. **Determine scope.** Resolve project config; detect git mode (A/B/C) via `detect-test-context.sh`; build a file list.
-2. **Dispatch testing agents.** Launch `test-engineer` and `edge-case-explorer` always. Add `concurrency-analyst` when
-   the file list touches async or shared state. Add `adversarial-security-analyst` when it touches auth, input handling,
-   isolation, crypto, uploads, or SQL/ORM. All run in parallel in the background. The skill waits for every dispatched
-   agent.
-3. **Merge and prioritize.** Classify findings into the four-tier priority scheme (security items auto-CRIT). Sweep out
+1. **Determine the type, the form, and the scope.** Parse the type token or detect the type from the request; read the
+   type file; choose a focused answer or a full plan; detect git mode (A/B/C) via `detect-test-context.sh`; build a file
+   list; announce the type and form.
+2. **Dispatch testing agents.** Launch the type's always-on agents, plus each conditional agent whose signal the file
+   list carries, plus any agents `.han/config.md` attaches to the type. Append the type's instructions to every prompt.
+   All run in parallel in the background. The skill waits for every dispatched agent.
+3. **Merge and prioritize.** Classify findings into the four-tier priority scheme (security items auto-CRIT), applying
+   the type's own rules where they change a step. Sweep out
    any item needing a production change before it can be tested, into Blocked by a Production Change. Assign unified
    IDs. Interleave by priority. Cap non-security items at 40.
 4. **Generate output.** Fill the template at
    [`references/template.md`](../../skills/automated-test-planning/references/template.md), leading with plain
    language (Summary, What Needs Testing and Why, What Each Test Covers) before the Technical Reference region that
-   holds the per-item test plan, deferred, dropped, coverage summary, and scope.
+   holds the per-item test plan, deferred, dropped, coverage summary, and scope. The type's own section sits between the
+   two.
 5. **Review the output.** Dispatch [`information-architect`](../../../han-core/docs/agents/information-architect.md) and
    [`junior-developer`](../../../han-core/docs/agents/junior-developer.md) in parallel against the generated plan. The
    information-architect confirms it leads with plain language and defers the implementation detail; the
@@ -239,18 +281,23 @@ URL: https://www.wiley.com/en-us/Testing+Computer+Software%2C+2nd+Edition-p-9780
 - [YAGNI](../../../docs/yagni.md). The evidence-based "You Aren't Gonna Need It" rule this skill applies before committing
   items. The two gates, the acceptable-evidence list, the named anti-patterns, and the deferral format.
 - [Skills Index](../../../docs/skills/README.md). All skills, grouped by purpose.
-- [`/code-review`](./code-review.md). Dispatches the same agents plus `adversarial-security-analyst`. Use when you want
-  correctness findings too.
+- [`/code-review`](./code-review.md). Its `testing` review type dispatches `test-engineer` and `edge-case-explorer`
+  and classifies their findings into a review. Use it when you want correctness findings too.
+- [`/refactor`](./refactor.md), [`/restructure`](./restructure.md). Each needs a green suite over the code it changes;
+  `characterization` plans the tests that make one.
 - [`/architectural-analysis`](./architectural-analysis.md). For structural testability concerns.
 - [`/manual-test-planning`](./manual-test-planning.md). The by-hand sibling: plain-language tests with steps and
   expected outcomes a person follows without reading code.
 - [`/iterative-plan-review`](../../../han-planning/docs/skills/iterative-plan-review.md). Use to stress-test an already-written test plan.
-- [`test-engineer`](../../../han-core/docs/agents/test-engineer.md),
-  [`edge-case-explorer`](../../../han-core/docs/agents/edge-case-explorer.md). Always dispatched.
-- [`concurrency-analyst`](../../../han-core/docs/agents/concurrency-analyst.md). Dispatched when the file list touches async,
-  threads, or shared state.
-- [`adversarial-security-analyst`](../../../han-core/docs/agents/adversarial-security-analyst.md). Dispatched when the file list
-  touches auth, input handling, isolation, crypto, uploads, or SQL/ORM.
+- [`test-engineer`](../../../han-core/docs/agents/test-engineer.md). Always dispatched on `standard`, `concurrency`, and
+  `characterization`.
+- [`edge-case-explorer`](../../../han-core/docs/agents/edge-case-explorer.md). Always dispatched on `standard` and
+  `edge-case` (exhaustive there); joins `security` and `characterization` when the files take outside input.
+- [`concurrency-analyst`](../../../han-core/docs/agents/concurrency-analyst.md). Always dispatched on `concurrency`; joins
+  `standard` and `edge-case` when the file list touches async, threads, or shared state.
+- [`adversarial-security-analyst`](../../../han-core/docs/agents/adversarial-security-analyst.md). Always dispatched on
+  `security`; joins `standard` and `edge-case` when the file list touches auth, input handling, isolation, crypto,
+  uploads, or SQL/ORM.
 - [`information-architect`](../../../han-core/docs/agents/information-architect.md),
   [`junior-developer`](../../../han-core/docs/agents/junior-developer.md). Review the generated plan for findability and
   plain-language clarity before it is finalized.

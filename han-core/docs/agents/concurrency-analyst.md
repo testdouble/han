@@ -14,8 +14,9 @@ _how_ to dispatch the agent. For what the agent does internally, read the agent 
   findings with file paths and verbatim code.
 - **When to dispatch it.** A focus area uses threads, async, parallel execution, or shared mutable state. Dispatched by
   `/architectural-analysis` when the focus area shows a concurrency signal (it joins the signal-selected discovery
-  roster, not the always-on synthesis spine). Conditionally dispatched by `/code-review`, `/automated-test-planning`, and
-  `/investigate` when the symptom matches a concurrency bug. Dispatched by `/plan-implementation`,
+  roster, not the always-on synthesis spine). Conditionally dispatched by `/code-review` and by
+  `/investigate` when the symptom matches a concurrency bug. Always dispatched by `/automated-test-planning` on its
+  `concurrency` type, and conditionally on its `standard` and `edge-case` types. Dispatched by `/plan-implementation`,
   `/iterative-plan-review`, and `/plan-a-change` by signal when the plan or the area touches concurrent access, race
   conditions, or async coordination, and by `/plan-a-feature` only when you ask for it by name (the mechanic-focused specialists are
   excluded from its default spec-stage roster).
@@ -45,7 +46,8 @@ _how_ to dispatch the agent. For what the agent does internally, read the agent 
 - `/architectural-analysis` is running and the focus area shows a concurrency signal. The agent joins the
   signal-selected discovery roster (the always-on spine is `structural-analyst` and `behavioral-analyst`).
 - `/code-review` flags files that touch threads, async, or shared state.
-- `/automated-test-planning` needs negative tests for race conditions or lock-ordering inversions.
+- `/automated-test-planning` needs tests for race conditions or lock-ordering inversions. Its `concurrency` type
+  always dispatches this agent as the lead; `standard` and `edge-case` add it when the files touch concurrency.
 - `/investigate` matches the symptom to intermittent / race / timeout bugs. The skill dispatches this agent alongside
   the investigators.
 - You suspect a deadlock or race in a module but cannot point at the specific interleaving.
