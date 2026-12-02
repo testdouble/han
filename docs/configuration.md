@@ -134,20 +134,27 @@ of the repo on purpose.
 
 ### `default-swarm-size`
 
-The seven sizing-aware skills ([`/architectural-analysis`](../han-coding/docs/skills/architectural-analysis.md),
-[`/code-overview`](../han-coding/docs/skills/code-overview.md),
-[`/gap-analysis`](../han-research/docs/skills/gap-analysis.md),
-[`/iterative-plan-review`](../han-planning/docs/skills/iterative-plan-review.md),
-[`/plan-a-feature`](../han-planning/docs/skills/plan-a-feature.md),
-[`/plan-implementation`](../han-planning/docs/skills/plan-implementation.md), and
-[`/research`](../han-research/docs/skills/research.md)) start at this band instead of classifying the size themselves.
+The sizing-aware skills start at this band instead of classifying the size themselves:
+
+- [`/architectural-analysis`](../han-coding/docs/skills/architectural-analysis.md)
+- [`/code-overview`](../han-coding/docs/skills/code-overview.md)
+- [`/code-walkthrough`](../han-coding/docs/skills/code-walkthrough.md)
+- [`/ddd-analysis`](../han-ddd/docs/skills/ddd-analysis.md)
+- [`/design-an-api`](../han-coding/docs/skills/design-an-api.md)
+- [`/gap-analysis`](../han-research/docs/skills/gap-analysis.md)
+- [`/iterative-plan-review`](../han-planning/docs/skills/iterative-plan-review.md)
+- [`/plan-a-change`](../han-planning/docs/skills/plan-a-change.md)
+- [`/plan-a-feature`](../han-planning/docs/skills/plan-a-feature.md)
+- [`/plan-implementation`](../han-planning/docs/skills/plan-implementation.md)
+- [`/research`](../han-research/docs/skills/research.md)
+
 A configured `small`, `medium`, or `large` is forced exactly like an explicit size argument: the skill skips its
 signal-based classification, scales its caps to the band, and announces the band naming which file supplied it.
 Specialists are still selected by signal within the band's caps. `dynamic`, or omitting the setting, keeps today's
 auto-classification. Values are trimmed and matched case-insensitively; anything else degrades with a one-line note and
 the skill classifies the size itself.
 
-One configured band applies to all seven skills at once, and their bands scope differently (a `large` feature plan and
+One configured band applies to all of these skills at once, and their bands scope differently (a `large` feature plan and
 a `large` research swarm cost different work), so a global `large` raises agent cost on every sizing-aware run. Setting it
 personally raises that cost in every project you touch, so it is the setting most worth leaving at `dynamic` until you
 want otherwise. The per-run correction never needs a file edit: passing a size on the invocation always wins, and
