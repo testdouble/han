@@ -9,7 +9,8 @@ description:
   works, why it is broken, or how a change could be made within it — use investigate. Does not specify a feature — use
   plan-a-feature. Does not create or update a coding standard — use coding-standard. Does not compare two concrete
   artifacts for gaps — use gap-analysis. Does not assess an existing module's architecture — use
-  architectural-analysis. Does not capture feedback on Han's own skills — use han-feedback."
+  architectural-analysis. Does not capture feedback on Han's own skills — use han-feedback. Does not plan a prototype — use
+  plan-a-prototype."
 arguments: size
 argument-hint:
   '[size: small | medium | large | dynamic] [the open-ended question to research] [optional output path] [optional: "evidence

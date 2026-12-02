@@ -18,10 +18,9 @@ operator sees, and the same gate runs over commitments the plan inherited rather
 They live in one file because they share a destination. An unjustified unit and a scope-gated commitment both land in the
 cut list.
 
-Consumers: `plan-a-feature`, `plan-a-change`, `plan-implementation`, `plan-a-phased-build`, and `plan-work-items`. The
-justification field
-applies to the three that produce work units or work items; `plan-a-feature` produces a specification instead and takes
-the cut list only. The scope gate applies to the three that reason about commitments; see "Where the gate attaches"
+Consumers: `plan-a-feature`, `plan-a-change`, `plan-implementation`, `plan-a-phased-build`, `plan-work-items`, and
+`plan-a-prototype`. The justification field applies to the skills that produce work units, work items, or build steps; `plan-a-feature` produces a specification instead and takes
+the cut list only. The scope gate applies to the skills that reason about commitments; see "Where the gate attaches"
 below.
 
 ## The justification field
@@ -114,9 +113,10 @@ The gate attaches to the YAGNI reasoning each skill already performs. No skill g
 | `plan-implementation` | The existing YAGNI sweep step                                                |
 | `plan-a-feature`      | Finding-resolution path 5a, with cut entries flowing into the synthesis step |
 | `plan-a-phased-build` | Candidate evaluation, with cuts flowing to the deferred-phases list          |
+| `plan-a-prototype`    | The prototype test in the interview loop and in finding resolution           |
 
-In `plan-a-feature` the gate reduces to a work-item check on the skill's own commitments, because that skill drafts from
-an interview rather than from an upstream artifact. It has no inherited commitments to sweep.
+In `plan-a-feature` and `plan-a-prototype` the gate reduces to a work-item check on the skill's own commitments, because each drafts from
+an interview rather than from an upstream artifact. Neither has inherited commitments to sweep.
 
 ### A question the work item already answers is never escalated
 
