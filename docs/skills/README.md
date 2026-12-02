@@ -75,6 +75,9 @@ skill-and-agent split is fuzzy, read [Concepts](../concepts.md) first.
 - [`/plan-a-phased-build`](../../han-planning/docs/skills/plan-a-phased-build.md) — Split a body of context into a
   numbered sequence of vertical-slice build phases, each independently demoable to a real person and each building on
   the prior.
+- [`/plan-a-prototype`](../../han-planning/docs/skills/plan-a-prototype.md) — Plan a prototype, spike, or proof of
+  concept: the least working code that demonstrates an app or one part of an app, so you learn whether an idea works by
+  running it.
 - [`/plan-implementation`](../../han-planning/docs/skills/plan-implementation.md) — Turn a feature specification into an
   implementation plan through a facilitated team conversation.
 - [`/plan-work-items`](../../han-planning/docs/skills/plan-work-items.md) — Divide a trusted implementation plan into

@@ -24,6 +24,8 @@ flowchart TD
     triage["/issue-triage"] --> research["/research"]
     triage --> investigate["/investigate"]
     research --> feature["/plan-a-feature"]
+    research --> proto["/plan-a-prototype"]
+    proto -.learned enough to specify.-> feature
     feature --> impl["/plan-implementation"]
     impl --> review["/iterative-plan-review"]
     review -.at the cap, not converged.-> reassess["/reassess-approach"]
@@ -48,6 +50,10 @@ flowchart TD
 - **[`/issue-triage`](../han-research/docs/skills/issue-triage.md) →
   [`/research`](../han-research/docs/skills/research.md) → [`/plan-a-feature`](../han-planning/docs/skills/plan-a-feature.md).**
   When triage finds a problem-space unknown, research the options first, then specify the chosen one.
+- **[`/plan-a-prototype`](../han-planning/docs/skills/plan-a-prototype.md) →
+  [`/plan-a-feature`](../han-planning/docs/skills/plan-a-feature.md).** When you need to learn whether an idea works
+  before you specify it, plan a throwaway prototype first. It runs `/research` on the unknowns you confirm, and once the
+  prototype answers its questions, specify the real feature.
 - **[`/plan-a-feature`](../han-planning/docs/skills/plan-a-feature.md) →
   [`/plan-implementation`](../han-planning/docs/skills/plan-implementation.md) →
   [`/iterative-plan-review`](../han-planning/docs/skills/iterative-plan-review.md) →

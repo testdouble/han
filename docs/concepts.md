@@ -154,7 +154,7 @@ committing items. The rule has two gates: an evidence test (_is this needed now?
 a strictly simpler version that satisfies the same evidence?_). Items without evidence get deferred, recorded under a
 `## Deferred (YAGNI)` section in the artifact with a named _reopen-when_ trigger. Never silently dropped.
 
-YAGNI applies to the planning skills (`/plan-a-feature`, `/plan-a-change`, `/plan-implementation`,
+YAGNI applies to the planning skills (`/plan-a-feature`, `/plan-a-change`, `/plan-a-prototype`, `/plan-implementation`,
 `/plan-a-phased-build`, `/iterative-plan-review`, `/reassess-approach`). It applies to review and standards (`/code-review` advisory-only, `/coding-standard`,
 `/automated-test-planning`, `/architectural-decision-record`). It also applies to several agents
 (`discussion-facilitator`, `plan-synthesizer`,
@@ -175,7 +175,7 @@ labeling). The vocabulary of trust classes (codebase, web, provided) and the cor
 and agent reads at runtime.
 
 Evidence applies to the research and investigation skills (`/research`, `/investigate`, `/gap-analysis`) and the
-planning and review skills (`/plan-a-feature`, `/plan-a-change`, `/plan-implementation`, `/iterative-plan-review`,
+planning and review skills (`/plan-a-feature`, `/plan-a-change`, `/plan-a-prototype`, `/plan-implementation`, `/iterative-plan-review`,
 `/reassess-approach`). It also applies to the
 conventions skills (`/coding-standard`, `/architectural-decision-record`), the operational skills (`/runbook`), and the
 agents that review artifacts (`discussion-facilitator`, `junior-developer`, `evidence-based-investigator`,
@@ -200,8 +200,8 @@ simply, unless the reader asked for less and losing it would not change what the
 Readability applies to the reader-facing skills (`/research`, `/gap-analysis`, `/project-documentation`,
 `/issue-triage`, `/runbook`, `/architectural-decision-record`, `/code-overview`, `/investigate`, `/code-review`,
 `/architectural-analysis`, `/stakeholder-summary`, `/html-summary`, `/update-pr-description`, `/plan-a-feature`,
-`/plan-a-change`, `/plan-implementation`, `/plan-a-phased-build`, `/plan-work-items`, `/iterative-plan-review`,
-`/reassess-approach`, `/coding-standard`, and
+`/plan-a-change`, `/plan-a-prototype`, `/plan-implementation`, `/plan-a-phased-build`, `/plan-work-items`,
+`/iterative-plan-review`, `/reassess-approach`, `/coding-standard`, and
 `/automated-test-planning`). A structured specification, plan, phased build, work-item list, coding standard, or test plan counts
 when a human reads it end to end. Skills whose output is code, or a structured artifact consumed only by downstream
 skills as machine input, are out of scope.
@@ -242,7 +242,7 @@ plugins dispatch, the project-discovery skill, the `/pairing` collaborative work
 `han-documentation` adds the documentation skills (`/project-documentation`, `/architectural-decision-record`, and
 `/runbook`). `han-research` adds the pre-planning knowledge-work skills (`/research`, `/gap-analysis`, and
 `/issue-triage`) plus the research-analyst agent. `han-planning` adds the planning skills you reach for before
-implementation (`/plan-a-feature`, `/plan-a-change`, `/plan-implementation`, `/plan-a-phased-build`,
+implementation (`/plan-a-feature`, `/plan-a-change`, `/plan-a-prototype`, `/plan-implementation`, `/plan-a-phased-build`,
 `/plan-work-items`, `/iterative-plan-review`, and `/reassess-approach`). `han-coding` adds the coding skills you reach for while working in code (`/tdd`, `/refactor`,
 `/restructure`, `/design-an-api`, `/code-review`, `/code-overview`, `/code-walkthrough`, `/architectural-analysis`,
 `/automated-test-planning`, `/manual-test-planning`, `/investigate`, and `/coding-standard`). `han-github` adds the GitHub skills, and `han-reporting` adds the reporting
